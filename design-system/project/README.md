@@ -6,11 +6,11 @@ A design system for hands-on GPU tutorials: notebook lessons that walk a learner
 
 | Source in the repo | What it gave this system |
 | --- | --- |
-| `docs/assets/hub_controlpanel.png` (pixel-sampled) | `surface` #ffffff, `surface-hover` #eeeeee, `border` #bdbdbd, `ink` #212121, `ink-muted` #616161, `ink-disabled` #919191, `primary` #1976d2, `jupyter-orange` #f37726; the square menu chrome (`radius-0`), 24px row pitch (`space-6`), 13px UI type |
+| `docs/assets/hub_controlpanel.png` (pixel-sampled) | `surface` #ffffff, `surface-hover` #eeeeee, `border` #bdbdbd, `ink` #212121, `ink-muted` #616161, `ink-disabled` #919191, `primary` #1976d2, `jupyter-orange` #f37726; the square menu chrome (`radius-0`), 24px row pitch (`space-6`), 13px UI type (estimated by eye) |
 | `torch-use-gpu.ipynb`, `torch-test-model.ipynb` | The content model: title → intro → "you will learn" list → sections → instruction + code cell → checkpoint → troubleshoot. Voice rules below. |
 | New in this system | The whole dark theme, `primary-tint`, `accent-tint`, `success`, `danger`, `border-strong`, `on-accent`, `divider`, the prose type scale, `radius-sm`/`radius-md`, `shadow-menu`, and the four components. |
 
-The repo has no stylesheet, token file, font files or logo, so there is nothing more to sync. Fonts are the platform stacks JupyterLab itself uses (`sans`, `mono` families); no files are shipped.
+The repo has no stylesheet, token file, font files or logo, so there is nothing more to sync. The repo names no fonts, so the `sans` and `mono` families are generic platform stacks chosen for this system; no files are shipped.
 
 ## Content fundamentals
 
@@ -32,7 +32,7 @@ The notebooks have a consistent instructional voice. Keep it.
 - **Hairlines over shadows.** Separate with `divider` and `border`; the only shadow is `shadow-menu` for floating menus.
 - **4px grid.** `space-1`…`space-8`. Menu rows are `space-6` (24px) tall, cells are `space-4` apart, sections `space-8`.
 - **Type.** Prose: `title` 30/36, `section` 22/28, `subsection` 17/24, `body` 15/24. Interface: `ui` 13/24 (the source's menu size), `caption` 12/16. Code: `code` 13/20 mono on `surface-sunken`.
-- **Contrast.** Text tokens pass 4.5:1 on every surface in both themes. Exceptions, kept from the source and flagged: `border` (1.9:1, decorative outlines only; control edges use `border-strong`), `ink-disabled` (disabled items only), `jupyter-orange` (2.8:1 on white, fills only; text on it uses `on-accent`).
+- **Contrast.** `ink`, `ink-muted`, `success` and `danger` pass 4.5:1 on every surface and tint in both themes, as does dark-theme `primary`. Exceptions, kept from the source and flagged: light-theme `primary` passes only on `surface` and `surface-raised` (4.6:1) and is 3.9–4.2:1 on `surface-sunken`, `surface-hover` and the tints, so set links there in `ink`, underlined; `border` (1.9:1, decorative outlines only; control edges use `border-strong`), `ink-disabled` (disabled items only), `jupyter-orange` (2.8:1 on white, fills only; text on it uses `on-accent`).
 - **State is never colour alone.** Pass/fail checkpoints carry a word ("Expected", "If not") and an icon shape (✓ / ✕ glyph in text), not just green/red.
 
 ## Iconography
